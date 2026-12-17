@@ -63,6 +63,28 @@
     --text-28: 1.75rem;
     --text-32: 2rem;
 
+    /*
+     | Additional sizes used as literal pixel values by the authentication
+     | frames. They are NOT part of the `fs-*` token set on `gPLdh`; each one
+     | is a raw fontSize in a specific auth node, recorded here so the views
+     | can name them consistently with the rest of the scale instead of
+     | scattering bracket values. Sources:
+     |   9px  mobile status bar (`HUusX` etc.)
+     |   10px mobile eyebrow / status time
+     |   11px activation & change-password helper and feedback copy
+     |   18px desktop brand-panel message body / mobile context text
+     |   25px `AJVpE` mobile login title
+     |   30px `kZaEA` desktop login title
+     |   38px desktop brand-panel message title
+     */
+    --text-9: 0.5625rem;
+    --text-10: 0.625rem;
+    --text-11: 0.6875rem;
+    --text-18: 1.125rem;
+    --text-25: 1.5625rem;
+    --text-30: 1.875rem;
+    --text-38: 2.375rem;
+
     /* Radii (r-*): 8 control kecil · 10 tombol/input · 12 kartu · 16 panel · 9999 chip */
     --radius-sm: 8px;
     --radius-btn: 10px;
@@ -120,6 +142,16 @@
      */
     .journify-sidebar-gradient {
         background-image: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+    }
+
+    /*
+     | PHASE 2 — authentication brand panel gradient.
+     | The auth frames (`EnIgW` desktop, `WqNw3` mobile) use rotation -135,
+     | primary -> secondary. Pen rotation r maps to a CSS angle of -r, so
+     | -135 becomes 135deg: primary at the top-left, secondary bottom-right.
+     */
+    .journify-auth-gradient {
+        background-image: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     }
 
     /*

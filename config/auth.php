@@ -96,9 +96,34 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
-            'expire' => 60,
-            'throttle' => 60,
+            'expire' => (int) env('AUTH_PASSWORD_RESET_EXPIRE', 60),
+            'throttle' => (int) env('AUTH_PASSWORD_RESET_THROTTLE', 60),
         ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | PHASE 2 — Account Activation & Login Throttling
+    |--------------------------------------------------------------------------
+    |
+    | `activation.expire` is the lifetime in minutes of an invitation token
+    | (route `activation.show` validates "hash token, expiry, dan status
+    | unused"). The design lists the exact duration as an open TBD, so it is
+    | configurable rather than invented as a fixed business rule.
+    |
+    | `login.{max_attempts,decay_seconds}` back AUTH · 03 requirement 03
+    | ("Batasi percobaan Login"). Laravel's rate limiter is per identifier +
+    | IP, so both the account and the source address are throttled.
+    |
+    */
+
+    'activation' => [
+        'expire' => (int) env('AUTH_ACTIVATION_EXPIRE', 60),
+    ],
+
+    'login' => [
+        'max_attempts' => (int) env('AUTH_LOGIN_MAX_ATTEMPTS', 5),
+        'decay_seconds' => (int) env('AUTH_LOGIN_DECAY_SECONDS', 60),
     ],
 
     /*
