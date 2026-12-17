@@ -18,6 +18,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-bg font-sans text-ink antialiased">
+    {{--
+     | The shell is a two-column flex box that fills the viewport. On mobile the
+     | bottom navigation is a normal flow item at the end of the column (not a
+     | `fixed` overlay), so it can never cover the last row of page content while
+     | scrolling. `sticky` keeps it pinned within the visible viewport as the
+     | page scrolls.
+     --}}
     <div class="flex min-h-screen">
         {{-- Desktop navigation --}}
         <x-sidebar :role="$role" :active="$activeNav" />
@@ -29,14 +36,14 @@
             {{-- Desktop topbar --}}
             <x-topbar :role="$role" />
 
-            <main class="flex-1 pb-24 lg:pb-0">
+            <main class="flex-1">
                 <div class="flex w-full flex-col gap-6 p-4 lg:p-6">
                     {{ $slot }}
                 </div>
             </main>
+
+            <x-bottom-nav :role="$role" :active="$activeNav" class="sticky bottom-0" />
         </div>
     </div>
-
-    <x-bottom-nav :role="$role" :active="$activeNav" />
 </body>
 </html>

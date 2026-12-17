@@ -6,6 +6,9 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Guru\DashboardController as GuruDashboardController;
+use App\Http\Controllers\Guru\JournalController as GuruJournalController;
+use App\Http\Controllers\Guru\JournalIndexController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -98,17 +101,43 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| PHASE 1 — role dashboards (unchanged)
+| PHASE 3 — Guru module
 |--------------------------------------------------------------------------
-| These remain open in PHASE 2 on purpose: they are placeholder shells owned
-| by PHASES 3-5, and the PHASE 1 test suite asserts they render without an
-| authenticated session. Adding `auth`/`role` here is a PHASE 3 task and is
-| recorded as an open item in the PHASE 2 report.
+| The Guru area is the first module built on the PHASE 1 shell and the PHASE 2
+| authentication. It is now protected by `auth` + `role:guru`, and per-record
+| ownership is enforced by App\Policies\JournalPolicy on top of that.
+|
+| Route names match the PHASE 1 navigation (guru.dashboard,
+| guru.journals.create, guru.journals.index), so the existing sidebar and bottom
+| nav light up without further change.
 */
-Route::prefix('guru')->name('guru.')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'guru'])->name('dashboard');
-});
+Route::middleware(['auth', 'role:guru'])
+    ->prefix('guru')
+    ->name('guru.')
+    ->group(function () {
+        // Dasbor Guru — frames ftW0c / W0bn1m
+        Route::get('/dashboard', GuruDashboardController::class)->name('dashboard');
 
+        // Riwayat Jurnal — frames iG0H2 / Rzqvq
+        Route::get('/journals', JournalIndexController::class)->name('journals.index');
+
+        // Buat Jurnal — frames Ftvlb / Q19Gy (create / draft / revision modes)
+        Route::get('/journals/create', [GuruJournalController::class, 'create'])->name('journals.create');
+        Route::post('/journals', [GuruJournalController::class, 'store'])->name('journals.store');
+
+        Route::get('/journals/{journal}', [GuruJournalController::class, 'show'])->name('journals.show');
+        Route::get('/journals/{journal}/edit', [GuruJournalController::class, 'edit'])->name('journals.edit');
+        Route::put('/journals/{journal}', [GuruJournalController::class, 'update'])->name('journals.update');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| PHASE 1 — role dashboards (Kurikulum & Tata Usaha)
+|--------------------------------------------------------------------------
+| Still open on purpose: they are placeholder shells owned by PHASES 4-5, and
+| the PHASE 1 test suite asserts they render without an authenticated session.
+| Adding `auth`/`role` here belongs to those phases.
+*/
 Route::prefix('kurikulum')->name('kurikulum.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'kurikulum'])->name('dashboard');
 });

@@ -34,7 +34,9 @@
                 <x-icon :name="$icon" :size="16" :class="$tone['fg']" />
             </div>
             <span class="flex-1 truncate text-13 font-medium text-ink-2">{{ $label }}</span>
-            <x-icon name="arrow-right" :size="16" class="shrink-0" :class="$tone['fg']" />
+            {{-- `Stat Card / true` draws a trailing diagonal arrow, not the
+                 horizontal one, to signal "opens another view". --}}
+            <x-icon name="arrow-up-right" :size="16" class="shrink-0 text-subtle" />
         </div>
 
         <p class="text-28 font-extrabold text-ink">{{ $value }}</p>

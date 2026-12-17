@@ -32,7 +32,11 @@
     $items = $roles[$role] ?? $roles['guru'];
 @endphp
 
-<nav {{ $attributes->class(['fixed inset-x-0 bottom-0 z-30 flex h-16 border-t border-border bg-surface lg:hidden']) }}>
+{{--
+ | PHASE 3 — laid out as a flow item (see layouts/app) rather than a `fixed`
+ | overlay, so it never covers page content. `sticky` keeps it visible.
+ --}}
+<nav {{ $attributes->class(['z-30 flex h-16 w-full shrink-0 border-t border-border bg-surface lg:hidden']) }}>
     @foreach ($items as $index => $item)
         @php $isActive = ($active === $index + 1); @endphp
         <a

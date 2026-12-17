@@ -43,6 +43,33 @@
     ];
 
     $config = $roles[$role] ?? $roles['guru'];
+
+    /*
+     | PHASE 3 — the signed-in account replaces the PHASE 1 placeholder. Name,
+     | initials and role all come from the authenticated user, so the shell can
+     | never show a different person than the one holding the session. When no
+     | user is present (e.g. the design-system preview page), the placeholder
+     | copy is kept so that page still renders.
+     */
+    $authUser = auth()->user();
+
+    if ($authUser) {
+        $parts = preg_split('/\s+/', trim($authUser->name)) ?: [];
+        $initials = '';
+
+        foreach (array_slice($parts, 0, 2) as $part) {
+            $initials .= mb_strtoupper(mb_substr($part, 0, 1));
+        }
+
+        $user = [
+            'name' => $authUser->name,
+            'role' => $config['user']['role'],
+            'initials' => $initials !== '' ? $initials : 'JW',
+            'email' => $authUser->email,
+        ];
+    } else {
+        $user = $config['user'] + ['email' => null];
+    }
 @endphp
 
 <aside {{ $attributes->class(['journify-sidebar-gradient hidden w-[250px] shrink-0 flex-col gap-2 p-4 lg:flex']) }}>
@@ -88,11 +115,11 @@
     {{-- Signed-in teacher --}}
     <div class="flex w-full items-center gap-2.5 rounded-md bg-white/10 p-2.5">
         <div class="flex size-8 shrink-0 items-center justify-center rounded-pill bg-white">
-            <span class="text-12 font-extrabold text-primary">{{ $config['user']['initials'] }}</span>
+            <span class="text-12 font-extrabold text-primary">{{ $user['initials'] }}</span>
         </div>
         <div class="flex min-w-0 flex-1 flex-col gap-px">
-            <span class="truncate text-13 font-bold text-white">{{ $config['user']['name'] }}</span>
-            <span class="truncate text-12 font-medium text-white/70">{{ $config['user']['role'] }}</span>
+            <span class="truncate text-13 font-bold text-white">{{ $user['name'] }}</span>
+            <span class="truncate text-12 font-medium text-white/70">{{ $user['role'] }}</span>
         </div>
     </div>
 </aside>

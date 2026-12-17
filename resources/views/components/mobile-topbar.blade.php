@@ -15,6 +15,24 @@
     ];
 
     $config = $roles[$role] ?? $roles['guru'];
+
+    /*
+     | PHASE 3 — avatar initials come from the signed-in account rather than the
+     | PHASE 1 placeholder, matching the desktop sidebar.
+     */
+    $authUser = auth()->user();
+    $initials = $config['initials'];
+
+    if ($authUser) {
+        $parts = preg_split('/\s+/', trim($authUser->name)) ?: [];
+        $built = '';
+
+        foreach (array_slice($parts, 0, 2) as $part) {
+            $built .= mb_strtoupper(mb_substr($part, 0, 1));
+        }
+
+        $initials = $built !== '' ? $built : $initials;
+    }
 @endphp
 
 <header {{ $attributes->class(['flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface px-4 lg:hidden']) }}>
@@ -33,7 +51,7 @@
             <x-icon name="bell" :size="20" class="text-ink-2" />
         </button>
         <div class="flex size-8 items-center justify-center rounded-pill bg-primary">
-            <span class="text-12 font-extrabold text-white">{{ $config['initials'] }}</span>
+            <span class="text-12 font-extrabold text-white">{{ $initials }}</span>
         </div>
     </div>
 </header>

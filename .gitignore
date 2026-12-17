@@ -13,6 +13,14 @@
 /.zed
 /auth.json
 /node_modules
+
+# Working material that must never reach the repository: the .pen design
+# source, throwaway QA/support scripts, and reference screenshots of a
+# different application. App code lives in app/, resources/, database/, etc.
+/design/
+/scratch/
+/screenshot/
+
 /public/build
 /public/hot
 /public/storage

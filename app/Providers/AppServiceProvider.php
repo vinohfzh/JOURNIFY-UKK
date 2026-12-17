@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Journal;
+use App\Policies\JournalPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -24,6 +27,19 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimiting();
+        $this->configureAuthorization();
+    }
+
+    /**
+     * PHASE 3 — journal authorization.
+     *
+     * Registered explicitly rather than relying on auto-discovery so the
+     * ownership + verified-lock rules cannot silently stop applying if the
+     * class is ever moved or renamed.
+     */
+    protected function configureAuthorization(): void
+    {
+        Gate::policy(Journal::class, JournalPolicy::class);
     }
 
     /**
